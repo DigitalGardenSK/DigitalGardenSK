@@ -1,16 +1,19 @@
-## Hi there 👋
+## Hi, I’m DigitalGardenSK 👋
 
-<!--
-**DigitalGardenSK/DigitalGardenSK** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I build web tools for people who work with product catalogs and data imports. My current project is [**XMLer**](https://xmler.com/), a free XML viewer and editor that runs entirely in your browser.
 
-Here are some ideas to get you started:
+### One product ID, two prices
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+A feed can be well-formed XML and still list the same product twice. In my sample catalog, `A1` appears first at `19` and then at `21`. This XPath query picks out the second entry.
+
+```xpath
+//product[@id = preceding-sibling::product/@id]
+```
+
+[Run the example in XMLer →](https://xmler.com/xml-viewer/#example=duplicates)
+
+### How I built the editor
+
+When you rename a tag across a feed, XMLer changes the opening and closing tags in the source. It preserves attributes, comments and spacing, and you can undo the entire batch in one step.
+
+I use **JavaScript**, **CodeMirror** and **saxes** for the editor, with **Node.js** and **Playwright** for testing.
