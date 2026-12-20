@@ -20,7 +20,7 @@ I use **JavaScript**, **CodeMirror** and **saxes** for the editor, with **Node.j
 
 ### One server, two ports
 
-I also built [YAMLer](https://www.yamler.com/) for working with YAML files in the browser. Here's a configuration where the same key appears twice.
+I also built [YAMLer](https://www.yamler.com/), a browser-based YAML editor. Its YAML validator flags the second `port` key in this configuration.
 
 ```yaml
 server:
@@ -28,6 +28,6 @@ server:
   port: 9090
 ```
 
-Which port should the server use? The file alone can't tell you. YAMLer previews both fixes so you can choose which value to keep. The file stays in your browser.
+Which port should the server use? The file alone can't tell you. YAML Fixer previews both edits so you can choose which value to keep. Your file stays in your browser.
 
 [Try the duplicate-key example in YAMLer →](https://www.yamler.com/yaml-fixer/#example=duplicate-keys)
