@@ -17,3 +17,17 @@ A feed can be well-formed XML and still list the same product twice. In my sampl
 When you rename a tag across a feed, XMLer changes the opening and closing tags in the source. It preserves attributes, comments and spacing, and you can undo the entire batch in one step.
 
 I use **JavaScript**, **CodeMirror** and **saxes** for the editor, with **Node.js** and **Playwright** for testing.
+
+### One server, two ports
+
+I also built [YAMLer](https://www.yamler.com/) for working with YAML files in the browser. Here's a configuration where the same key appears twice.
+
+```yaml
+server:
+  port: 8080
+  port: 9090
+```
+
+Which port should the server use? The file alone can't tell you. YAMLer previews both fixes so you can choose which value to keep. The file stays in your browser.
+
+[Try the duplicate-key example in YAMLer →](https://www.yamler.com/yaml-fixer/#example=duplicate-keys)
