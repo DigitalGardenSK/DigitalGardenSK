@@ -31,3 +31,17 @@ server:
 Which port should the server use? The file alone can't tell you. YAML Fixer previews both edits so you can choose which value to keep. Your file stays in your browser.
 
 [Try the duplicate-key example in YAMLer →](https://www.yamler.com/yaml-fixer/#example=duplicate-keys)
+
+### One order ID, two numbers
+
+I built [Parqueter](https://parqueter.com/), a free Parquet file viewer and validator that runs in your browser. The first `order_id` in my sample file is just above JavaScript’s safe integer limit.
+
+```js
+const id = "9007199254740993"
+Number(id).toString() // "9007199254740992"
+BigInt(id).toString() // "9007199254740993"
+```
+
+Look at the last digit. `Number` rounds the ID down by one. Parqueter displays the exact `BIGINT` value without uploading your file.
+
+[Check the first order ID in Parqueter →](https://parqueter.com/parquet-viewer/?sample=orders)
